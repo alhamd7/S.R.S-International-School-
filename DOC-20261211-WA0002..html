@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Website designed and developed by Alhamd Ansari -->
+<meta name="author" content="Alhamd Ansari">
+<title>S.R.S International School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== COLORS: change these to match your school ===== */
+  :root {
+    --navy: #16324f;
+    --yellow: #f2b705;
+    --sage: #5e8c6a;
+    --paper: #f7f9fc;
+    --ink: #1d2733;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Source Sans 3", Arial, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", Arial, sans-serif; line-height: 1.15; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+  /* ===== Header ===== */
+  header { background: var(--navy); color: var(--white); position: sticky; top: 0; z-index: 10; }
+  .bar { max-width: 1000px; margin: auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: "Bricolage Grotesque", Arial, sans-serif; font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 20px; }
+  nav a { text-decoration: none; font-weight: 600; padding: 6px 0; border-bottom: 2px solid transparent; }
+  nav a:hover { border-color: var(--yellow); }
+  #menuBtn { display: none; background: none; border: 2px solid var(--white); color: var(--white); padding: 6px 12px; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+
+  /* ===== Hero ===== */
+  .hero { background: var(--navy); color: var(--white); padding: 70px 20px 90px; }
+  .hero .inner { max-width: 1000px; margin: auto; }
+  .hero h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); font-weight: 800; max-width: 14ch; }
+  .hero p { margin: 18px 0 28px; max-width: 48ch; font-size: 1.15rem; color: #d6e0ec; }
+  .btn { display: inline-block; background: var(--yellow); color: var(--navy); font-weight: 700; padding: 12px 24px; border-radius: 8px; text-decoration: none; border: none; font-size: 1rem; cursor: pointer; }
+  .btn:hover { filter: brightness(1.08); }
+
+  /* ===== Sections ===== */
+  section { padding: 60px 20px; }
+  .wrap { max-width: 1000px; margin: auto; }
+  h2 { font-size: 2rem; color: var(--navy); margin-bottom: 20px; }
+  .alt { background: var(--white); }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
+  .fact { border-left: 5px solid var(--sage); padding: 8px 16px; background: var(--paper); }
+  .fact b { display: block; font-family: "Bricolage Grotesque", Arial, sans-serif; font-size: 1.6rem; color: var(--navy); }
+
+  /* Notices */
+  .notice { display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid #dbe3ec; }
+  .date { flex: 0 0 74px; text-align: center; background: var(--navy); color: var(--white); border-radius: 8px; padding: 8px 4px; font-weight: 700; }
+  .date span { display: block; font-size: 1.5rem; font-family: "Bricolage Grotesque", Arial, sans-serif; }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .gallery img, .ph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: #cfd9e5; display: grid; place-items: center; color: var(--navy); font-weight: 600; }
+
+  /* Teachers */
+  .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .person { background: var(--white); padding: 20px; border-radius: 10px; border-top: 5px solid var(--yellow); }
+  .person p { color: #55606d; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  form { display: grid; gap: 12px; }
+  label { font-weight: 600; }
+  input, textarea { width: 100%; padding: 10px; border: 1px solid #b9c5d3; border-radius: 6px; font: inherit; }
+  iframe { width: 100%; height: 260px; border: 0; border-radius: 10px; margin-top: 12px; }
+
+  /* Feedback */
+  .fb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  select { width: 100%; padding: 10px; border: 1px solid #b9c5d3; border-radius: 6px; font: inherit; background: var(--white); }
+  .stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+  .stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .stars label { font-size: 2rem; line-height: 1; color: #b9c5d3; cursor: pointer; }
+  .stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color: var(--yellow); }
+  .stars input:focus-visible + label { outline: 3px solid var(--navy); border-radius: 4px; }
+  #thanks, .thanks { display: none; background: var(--sage); color: var(--white); padding: 12px 16px; border-radius: 8px; font-weight: 600; }
+  .fb-item { background: var(--paper); border-left: 5px solid var(--yellow); padding: 12px 16px; margin-bottom: 12px; border-radius: 0 8px 8px 0; }
+  .fb-item .meta { color: #55606d; font-size: 0.9rem; }
+  .fb-item .rate { color: #b98700; font-size: 1.1rem; }
+
+  footer { background: var(--navy); color: #d6e0ec; text-align: center; padding: 24px 20px; }
+
+  @media (max-width: 720px) {
+    #menuBtn { display: block; }
+    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--navy); padding: 10px 20px 18px; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; gap: 10px; }
+    .contact-grid, .fb-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">S.R.S International School</a>
+    <button id="menuBtn" aria-label="Open menu">Menu</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#notices">Notices</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#teachers">Teachers</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="inner">
+      <h1>Learning that lasts a lifetime.</h1>
+      <p>Welcome to S.R.S International School. Find news, events and everything you need to know about our school in one place.</p>
+      <a class="btn" href="#notices">See latest notices</a>
+    </div>
+  </div>
+
+  <section id="about" class="alt">
+    <div class="wrap">
+      <h2>About our school</h2>
+      <p>S.R.S International School in Baresar, Zamania, Ghazipur, started in 2020 and has grown to about 1,000 students. We focus on strong basics, discipline, curiosity and confidence. With caring teachers and activities like our Annual Science Exhibition, we help every child learn, think and grow.</p>
+      <div class="facts">
+        <div class="fact"><b>2020</b>Year founded</div>
+        <div class="fact"><b>1,000+</b>Students</div>
+        <div class="fact"><b>30+</b>Teachers</div>
+        <div class="fact"><b>Nursery–10</b>Classes offered</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notices">
+    <div class="wrap">
+      <h2>Notices and events</h2>
+      <div id="noticeList"></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="alt">
+    <div class="wrap">
+      <h2>Photo gallery</h2>
+      <p style="margin-bottom:16px">To add a photo, put the image file in the same folder as this page and replace a gray box with: &lt;img src="photo1.jpg" alt="Describe the photo"&gt;</p>
+      <div class="gallery">
+        <div class="ph">Photo 1</div>
+        <div class="ph">Photo 2</div>
+        <div class="ph">Photo 3</div>
+        <div class="ph">Photo 4</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teachers">
+    <div class="wrap">
+      <h2>Our teachers</h2>
+      <div class="people">
+        <div class="person"><h3>Pooja Pandey</h3><p>Principal</p></div>
+        <div class="person"><h3>Anurag Yadav</h3><p>Teacher</p></div>
+        <div class="person"><h3>Ashutosh Tiwari</h3><p>Teacher</p></div>
+        <div class="person"><h3>Aakash Giri</h3><p>Teacher</p></div>
+        <!-- More teachers: copy one line above and change name and subject -->
+      </div>
+    </div>
+  </section>
+
+  <section id="feedback" class="alt">
+    <div class="wrap">
+      <h2>Share your feedback</h2>
+      <div class="fb-grid">
+        <form id="fbForm">
+          <div><label for="fbName">Your name</label><input id="fbName" required></div>
+          <div>
+            <label for="fbRole">I am a</label>
+            <select id="fbRole">
+              <option>Student</option>
+              <option>Parent</option>
+              <option>Teacher</option>
+              <option>Visitor</option>
+            </select>
+          </div>
+          <div>
+            <label id="rateLabel">Your rating</label>
+            <div class="stars" role="radiogroup" aria-labelledby="rateLabel">
+              <input type="radio" name="rating" id="s5" value="5"><label for="s5" title="5 stars">&#9733;</label>
+              <input type="radio" name="rating" id="s4" value="4"><label for="s4" title="4 stars">&#9733;</label>
+              <input type="radio" name="rating" id="s3" value="3"><label for="s3" title="3 stars">&#9733;</label>
+              <input type="radio" name="rating" id="s2" value="2"><label for="s2" title="2 stars">&#9733;</label>
+              <input type="radio" name="rating" id="s1" value="1"><label for="s1" title="1 star">&#9733;</label>
+            </div>
+          </div>
+          <div><label for="fbMsg">Your feedback</label><textarea id="fbMsg" rows="4" required></textarea></div>
+          <button class="btn" type="submit">Submit feedback</button>
+          <p id="thanks" role="status">Thank you! Your feedback has been added.</p>
+        </form>
+        <div>
+          <h3 style="margin-bottom:12px">What visitors say</h3>
+          <div id="fbList"><p>No feedback yet. Be the first to write one!</p></div>
+          <!-- To collect feedback permanently: create a Google Form, click Send > Embed (&lt;&gt;), and paste the iframe here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="devfeedback">
+    <div class="wrap">
+      <h2>Feedback for the website creator</h2>
+      <p style="margin-bottom:20px">This website was designed and developed by <b>Alhamd Ansari</b>. Tell Alhamd what you like and what can be improved.</p>
+      <div class="fb-grid">
+        <form id="devForm">
+          <div><label for="devName">Your name</label><input id="devName" required></div>
+          <div>
+            <label id="devRateLabel">Rate this website</label>
+            <div class="stars" role="radiogroup" aria-labelledby="devRateLabel">
+              <input type="radio" name="devrating" id="d5" value="5"><label for="d5" title="5 stars">&#9733;</label>
+              <input type="radio" name="devrating" id="d4" value="4"><label for="d4" title="4 stars">&#9733;</label>
+              <input type="radio" name="devrating" id="d3" value="3"><label for="d3" title="3 stars">&#9733;</label>
+              <input type="radio" name="devrating" id="d2" value="2"><label for="d2" title="2 stars">&#9733;</label>
+              <input type="radio" name="devrating" id="d1" value="1"><label for="d1" title="1 star">&#9733;</label>
+            </div>
+          </div>
+          <div><label for="devMsg">Your feedback for Alhamd</label><textarea id="devMsg" rows="4" required></textarea></div>
+          <button class="btn" type="submit">Send feedback to Alhamd</button>
+          <p id="devThanks" class="thanks" role="status">Thank you! Alhamd appreciates your feedback.</p>
+        </form>
+        <div>
+          <h3 style="margin-bottom:12px">What visitors say about the website</h3>
+          <div id="devList"><p>No feedback yet. Be the first to write one!</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <h2>Contact us</h2>
+      <div class="contact-grid">
+        <div>
+          <p><b>Address:</b> Baresar, Zamania, Ghazipur</p>
+          <p><b>Phone:</b> +91 95690 43629</p>
+          <p><b>Email:</b> add school email here</p>
+          <!-- To show your real map: open Google Maps, search your school, click Share > Embed a map, copy the link inside src="..." and paste it below -->
+          <iframe title="School location map" src="" loading="lazy"></iframe>
+        </div>
+        <form id="contactForm">
+          <div><label for="name">Your name</label><input id="name" required></div>
+          <div><label for="msg">Message</label><textarea id="msg" rows="5" required></textarea></div>
+          <button class="btn" type="submit">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 S.R.S International School.</p>
+  <p>Website designed and developed by <b>Alhamd Ansari</b>. <a href="#devfeedback">Give feedback</a></p>
+</footer>
+
+<script>
+  // ===== Edit your notices here: date (day), month, title, details =====
+  const notices = [
+    { day: "19", month: "Dec", title: "Annual Science Exhibition", text: "Projects by our students. Parents and visitors are welcome." },
+    { day: "--", month: "Soon", title: "More notices coming soon", text: "Check this page for new events and announcements." }
+  ];
+
+  const list = document.getElementById("noticeList");
+  notices.forEach(n => {
+    list.insertAdjacentHTML("beforeend",
+      '<div class="notice"><div class="date"><span>' + n.day + '</span>' + n.month + '</div>' +
+      '<div><h3>' + n.title + '</h3><p>' + n.text + '</p></div></div>');
+  });
+
+  // Mobile menu
+  const nav = document.getElementById("nav");
+  document.getElementById("menuBtn").addEventListener("click", () => nav.classList.toggle("open"));
+  nav.addEventListener("click", e => { if (e.target.tagName === "A") nav.classList.remove("open"); });
+
+  // Feedback form: shows each new comment on the page (kept only until the page is refreshed)
+  const fbList = document.getElementById("fbList");
+  document.getElementById("fbForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (fbList.querySelector("p")) fbList.innerHTML = "";
+    const checked = document.querySelector('input[name="rating"]:checked');
+    const stars = checked ? "\u2605".repeat(+checked.value) : "";
+    const item = document.createElement("div");
+    item.className = "fb-item";
+    const rate = document.createElement("div");
+    rate.className = "rate";
+    rate.textContent = stars;
+    const msg = document.createElement("p");
+    msg.textContent = document.getElementById("fbMsg").value;
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = document.getElementById("fbName").value + ", " + document.getElementById("fbRole").value;
+    item.append(rate, msg, meta);
+    fbList.prepend(item);
+    e.target.reset();
+    const thanks = document.getElementById("thanks");
+    thanks.style.display = "block";
+    setTimeout(() => { thanks.style.display = "none"; }, 3000);
+  });
+
+  // Feedback for the website creator (Alhamd Ansari)
+  const devList = document.getElementById("devList");
+  document.getElementById("devForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (devList.querySelector("p")) devList.innerHTML = "";
+    const checked = document.querySelector('input[name="devrating"]:checked');
+    const item = document.createElement("div");
+    item.className = "fb-item";
+    const rate = document.createElement("div");
+    rate.className = "rate";
+    rate.textContent = checked ? "\u2605".repeat(+checked.value) : "";
+    const msg = document.createElement("p");
+    msg.textContent = document.getElementById("devMsg").value;
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = document.getElementById("devName").value;
+    item.append(rate, msg, meta);
+    devList.prepend(item);
+    e.target.reset();
+    const thanks = document.getElementById("devThanks");
+    thanks.style.display = "block";
+    setTimeout(() => { thanks.style.display = "none"; }, 3000);
+  });
+
+  // Contact form opens the visitor's email app
+  document.getElementById("contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = encodeURIComponent(document.getElementById("name").value);
+    const msg = encodeURIComponent(document.getElementById("msg").value);
+    window.location.href = "mailto:school@example.com?subject=Message from " + name + "&body=" + msg;
+  });
+</script>
+</body>
+</html>
